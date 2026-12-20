@@ -99,7 +99,7 @@ Each run writes versioned files to the output dir:
 
 To recreate a result, use the seed on the *Results* tab and press **Reuse last seed**, or untick **new seed each run**.
 
-If the output dir doesn't resolve to an absolute path (e.g. an unset env var), files go to `~/comfy_nuke`.
+If the output dir doesn't resolve to an absolute path (e.g. an unset env var), files go to `~/Documents/comfy_nuke`.
 
 ## Adding a workflow
 
@@ -324,7 +324,7 @@ A new workflow should need **no Python**. If one does, the standard node lacks a
 
 **Video results**: `jobs._on_done` loads the movie with `fromUserText`, which sets the Read's frame range from the file (frames 1..N). If the file has more than one frame it sets the Read to `frame_mode` "start at" with the script's first frame as a literal number (so it is fixed at load time, not live; a still resets it). Create Read copies both knobs. It then restores the colourspace, because a new file type resets it to the type's default (`Gamma2.2` for mov/mp4; we want sRGB, which is what `CreateVideo` was told the images are). Nuke 15.2 reads H.264 4:2:2 10-bit all-intra `.mp4` and ProRes `.mov`; it does **not** read H.265, so those presets aren't offered.
 
-**Output dir**: `_output_dir` falls back to `~/comfy_nuke` only when the evaluated path is empty or not absolute, or when it's the `root.name` default in an unsaved script.
+**Output dir**: `_output_dir` falls back to `~/Documents/comfy_nuke` only when the evaluated path is empty or not absolute, or when it's the `root.name` default in an unsaved script.
 
 **CompAI Crop / Uncrop (`utility/crop.py`)**: all geometry is knob expressions, so a saved script renders without compai and stays right on undo and when the plate changes. Python only fills the model list, sets `multiple` from the workflow's `size.multiple`, and writes the info lines.
 - *Crop:* `crop_w/h` and `crop_x/y` on the group are expressions on the drawn `box`, `multiple`, `snap` (read as its index: never reorder `grid.SNAP_MODES`) and `keep_inside`; they mirror `grid.snap_box`. The plate size is read as `this.Input1.width`, the group's own Input node, because `input.width` logs "Nothing is named input" when nothing is connected. Inside: `CutOut` Crop (`reformat` on, `crop` off) with its box on those knobs.

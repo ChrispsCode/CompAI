@@ -903,7 +903,7 @@ def _output_dir(node):
     unsaved = nuke.root().name() in ("", "Root")
     # Only fall back when the knob can't resolve to a real absolute path
     if not d or not os.path.isabs(d) or (unsaved and "root.name" in raw):
-        d = os.path.join(os.path.expanduser("~"), "comfy_nuke")
+        d = os.path.join(os.path.expanduser("~"), "Documents", "comfy_nuke")
     return os.path.normpath(d)
 
 
