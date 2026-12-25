@@ -5,6 +5,9 @@ __pycache__/
 *.pyd
 .Python
 
+# pyenv
+.venv/
+
 # Virtual environment
 .venv/
 venv/
@@ -25,11 +28,15 @@ htmlcov/
 .AppleDouble
 tab_stats.dat
 
+# Linux
+.directory
+
 # VSCode
 .vscode/
 
-# pyenv
-
+# Nuke
+*.nk~
+*.nk.bak
 
 # Other
 *.dat
